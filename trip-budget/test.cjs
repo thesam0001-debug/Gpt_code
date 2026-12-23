@@ -1,0 +1,1 @@
+const assert=require('node:assert/strict'),{calculate,defaults}=require('./dist/app.js');const r=calculate(defaults);assert.equal(r.total,90640);assert.equal(r.perPerson,45320);assert.equal(r.gap,9360);assert.equal(calculate({...defaults,days:1}).parts[1][1],0);assert.equal(calculate({...defaults,people:0}).n,1);console.log('Trip budget tests passed');

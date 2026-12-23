@@ -1,0 +1,2 @@
+const assert=require('node:assert/strict'), {build,selectRows}=require('./dist/app.js');
+const f={region:'South',brand:'Nova Style',days:30,consent:true,active:true};assert.deepEqual(selectRows(f).map(r=>r[0]),['C001']);assert.match(build(f),/DATEADD\(day, -30, GETDATE\(\)\)/);assert.equal(selectRows({...f,active:false}).length,2);assert.equal(selectRows({region:'All',brand:'All',days:0,consent:false,active:false}).length,12);console.log('SQL and simulation tests passed');
